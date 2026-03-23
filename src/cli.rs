@@ -1,7 +1,6 @@
+use crate::commands::{init, install};
 use anyhow::Result;
 use clap::{Parser, Subcommand};
-
-use crate::commands::init;
 
 #[derive(Parser)]
 #[command(
@@ -20,12 +19,15 @@ pub struct Cli {
 pub enum Commands {
     /// Initialize a new project
     Init(init::InitArgs),
+    /// Install a package
+    Install(install::InstallArgs),
 }
 
 impl Cli {
-    pub fn run(self) -> Result<()> {
+    pub async fn run(self) -> Result<()> {
         match self.command {
             Commands::Init(args) => init::run(args),
+            Commands::Install(args) => install::run(args).await,
         }
     }
 }

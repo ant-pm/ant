@@ -1,10 +1,12 @@
 mod cli;
 mod commands;
+mod config;
 
 use anyhow::Result;
 use clap::Parser;
 
-fn main() -> Result<()> {
+#[tokio::main]
+async fn main() -> Result<()> {
     let cli = cli::Cli::parse();
-    cli.run()
+    cli.run().await
 }
